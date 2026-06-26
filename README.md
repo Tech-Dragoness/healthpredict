@@ -304,7 +304,7 @@ This creates:
 - Role: `healthapp_user`
 - Database: `healthapp`
 - All tables, enums, and indexes
-- A seeded admin account (`admin@healthpredict.local` / `Admin@1234`)
+- A seeded admin account (`admin@healthpredict.in` / `Admin@1234`)
 
 > **Change the admin password immediately after first login.**
 
@@ -324,7 +324,6 @@ uvicorn main:app --reload --port 8000
 ```
 
 The API will be available at `http://localhost:8000`.
-Interactive docs: `http://localhost:8000/docs`
 
 ---
 
@@ -768,7 +767,7 @@ Open `http://localhost:5173` in your browser.
 
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | admin@healthpredict.local | Admin@1234 |
+| Admin | admin@healthpredict.in | Admin@1234 |
 
 Create staff accounts via the Admin portal. Users self-register.
 
