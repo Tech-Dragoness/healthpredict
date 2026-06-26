@@ -1,0 +1,8 @@
+/* App-level overrides — all major styles live in index.css */
+
+/* Ensure full-height layout */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
