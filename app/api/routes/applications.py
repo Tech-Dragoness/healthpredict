@@ -333,8 +333,13 @@ async def update_remark(
     if payload.cancel_ai and app.ai_status == AIStatus.processing:
         app.ai_status = AIStatus.cancelled
 
+    original_ai_remarks = app.remarks or ""
     app.remarks = payload.remarks
-    app.remarks_by_staff = True
+    app.remarks_by_staff = (
+        payload.cancel_ai                                      # staff cancelled AI and wrote their own
+        or app.ai_status != AIStatus.done                     # AI never finished
+        or payload.remarks.strip() != original_ai_remarks.strip()  # staff edited the AI output
+    )
     app.status = ApplicationStatus.completed
     app.completed_at = datetime.now(timezone.utc)
     app.handled_by = current_user.id

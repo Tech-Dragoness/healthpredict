@@ -44,8 +44,19 @@ async def _process_ai_job(app_id: UUID):
         )
         app = result.scalar_one_or_none()
         if not app:
-            logger.warning(f"Application {app_id} not found.")
-            return
+            # Row may not be visible yet if the creating transaction hasn't committed.
+            # Retry a few times with a short backoff before giving up.
+            for attempt in range(1, 6):
+                await asyncio.sleep(0.5 * attempt)
+                result = await db.execute(
+                    select(Application).where(Application.id == app_id)
+                )
+                app = result.scalar_one_or_none()
+                if app:
+                    break
+            else:
+                logger.warning(f"Application {app_id} not found after retries — skipping.")
+                return
 
         # If staff already cancelled AI for this application, skip
         if app.ai_status == AIStatus.cancelled:
