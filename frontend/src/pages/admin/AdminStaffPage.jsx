@@ -89,7 +89,7 @@ function StaffModal({ staff, onClose, onSave }) {
             </>
           )}
           <FieldInput label="Email Address" name="email" type="email" value={form.email}
-            onChange={change} error={errors.email} placeholder="staff@healthpredict.local" required />
+            onChange={change} error={errors.email} placeholder="Your email" required />
           {!isEdit && (
             <FieldInput label="Initial Password" name="password" type="password" value={form.password}
               onChange={change} error={errors.password}

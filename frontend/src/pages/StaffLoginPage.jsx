@@ -113,7 +113,7 @@ export default function StaffLoginPage() {
               value={form.email}
               onChange={change}
               error={errors.email}
-              placeholder="you@healthpredict.local"
+              placeholder="Your email"
               required
               autoComplete="email"
             />

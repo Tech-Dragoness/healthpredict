@@ -46,7 +46,7 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <FieldInput label="Admin Email" name="email" type="email" value={form.email}
-            onChange={change} placeholder="admin@healthpredict.local" required autoComplete="email" />
+            onChange={change} placeholder="Admin email" required autoComplete="email" />
           <FieldInput label="Password" name="password" type="password" value={form.password}
             onChange={change} placeholder="Admin password" required autoComplete="current-password" />
           <button type="submit" className="btn btn-primary btn-full" disabled={submitting}>
